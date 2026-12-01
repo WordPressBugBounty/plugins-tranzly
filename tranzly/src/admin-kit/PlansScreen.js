@@ -27,7 +27,8 @@ export default function Plans( { kit } ) {
 	const paid = ( kit.plans || [] ).filter( ( p ) => 'free' !== p.id );
 
 	// A property, not a `let`: the dotorg build strips the region that sets it (no-useless-assignment).
-	const extra = { notice: null, action: null };
+	const extra = { notice: null, action: null, renewal: null };
+
 
 	const fields = [
 		{
@@ -196,17 +197,7 @@ export default function Plans( { kit } ) {
 				</Card>
 			) }
 
-			{ licence.premium && licence.renewal && licence.renewal.expired && (
-				<Notice status="warning" isDismissible={ false }>
-					{ __(
-						'Your licence has expired. Renew it to keep getting updates and Pro features.',
-						'tranzly'
-					) }{ ' ' }
-					<ExternalLink href={ licence.renewal.url }>
-						{ __( 'Renew now', 'tranzly' ) }
-					</ExternalLink>
-				</Notice>
-			) }
+			{ extra.renewal }
 
 			<Card className="zak-card" data-zak-tour="compare">
 				<CardHeader>
