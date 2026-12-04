@@ -317,6 +317,13 @@ final class Licence {
 			'licenceId'     => '',
 		);
 		if ( null === $fs ) {
+			// A build without the licensing SDK (Page Builder Sandwich on WordPress.org) sends
+			// upgrades to the host's own pricing page (host config `pricing_url`), where checkout runs.
+			$pricing = esc_url_raw( Kit::host( 'pricing_url' ) );
+			if ( str_starts_with( $pricing, 'https://' ) ) {
+				$out['upgradeUrl'] = $pricing;
+				$out['pricingUrl'] = $pricing;
+			}
 			return $out;
 		}
 

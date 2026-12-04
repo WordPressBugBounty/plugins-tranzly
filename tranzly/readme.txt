@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.27.69
+Stable tag: 3.27.75
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,24 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.75 =
+* Dependency security update (Renovate).
+
+= 3.27.74 =
+* The Pro-stopped notice is now translated into every language.
+
+= 3.27.73 =
+* A kept Pro screen says Pro stopped once, not twice.
+
+= 3.27.72 =
+* When a Pro trial ends unpaid, the plugin now says Pro has stopped, that your settings are kept, and offers the upgrade.
+
+= 3.27.71 =
+* Translations: the translation template now lists every interface string at its current place.
+
+= 3.27.70 =
+* The plugin screens can link upgrades to the product's own pricing page when no licensing service is loaded.
+
 = 3.27.69 =
 * Dependency security update (Renovate).
 
@@ -241,23 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.66 =
 * Dependency security update (Renovate).
-
-= 3.27.65 =
-* Dependency security update (Renovate).
-
-= 3.27.64 =
-* New directory listing: the plugin is now named Tranzly™ – AI Translation & Multilingual SEO, with a rewritten description, FAQ and compatibility list. No code changes.
-
-= 3.27.63 =
-* Translations refreshed for the latest screen texts in every language.
-
-= 3.27.62 =
-* Dependency security update (Renovate).
-
-= 3.27.61 =
-* WordPress.org review fixes: nothing is written into or removed from the must-use, plugins or themes folders by free code without your action, add-ons hook in through actions, and translated text is filtered for every role.
-
-= 3.27.60 =
-* An AI provider key saved by an older version is re-sealed from the admin screens only, never during a visitor's request; small admin screen fixes.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
