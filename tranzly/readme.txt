@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.88
+Stable tag: 3.27.93
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,21 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.93 =
+* Dependency security update (Renovate).
+
+= 3.27.92 =
+* MCP: the REST map names the agent console and Site Editor routes and the right capability for each tool; Google reCAPTCHA stays untranslated in every language.
+
+= 3.27.91 =
+* MCP: the engine-settings ability now lists its request timeout setting.
+
+= 3.27.90 =
+* Dependency security update (Renovate).
+
+= 3.27.89 =
+* Dependency security update (Renovate).
+
 = 3.27.88 =
 * Security: build tooling now uses css-what 8.1.0 (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942).
 
@@ -244,20 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.84 =
 * Tested up to WordPress 7.2.
-
-= 3.27.83 =
-* Dependency security update (Renovate).
-
-= 3.27.82 =
-* Regenerate the translation template (POT) after a source change.
-
-= 3.27.81 =
-* Security: editor labels and saved titles strip markup to a fixpoint (CodeQL incomplete-multi-character-sanitization).
-
-= 3.27.80 =
-* Dependency security update (Renovate).
-
-= 3.27.79 =
-* The Zinn® Pro Membership and Zinn® Ads cards link the European Portuguese (pt-PT) page for pt-PT admins (ANS-259).
 
 The full history of every release is in changelog.txt, in the plugin's folder.

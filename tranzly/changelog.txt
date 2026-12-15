@@ -4,6 +4,21 @@ Every release of Tranzly™, newest first. readme.txt lists the latest 10.
 
 == Changelog ==
 
+= 3.27.93 =
+* Dependency security update (Renovate).
+
+= 3.27.92 =
+* MCP: the REST map names the agent console and Site Editor routes and the right capability for each tool; Google reCAPTCHA stays untranslated in every language.
+
+= 3.27.91 =
+* MCP: the engine-settings ability now lists its request timeout setting.
+
+= 3.27.90 =
+* Dependency security update (Renovate).
+
+= 3.27.89 =
+* Dependency security update (Renovate).
+
 = 3.27.88 =
 * Security: build tooling now uses css-what 8.1.0 (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942).
 
