@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.97
+Stable tag: 3.27.103
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,24 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.103 =
+* Doofinder search translation: with no translation engine set up, a search is no longer counted against the daily budget; a failed translation gives its characters back, and the route says which happened.
+
+= 3.27.102 =
+* Doofinder search translation now loads as its own small script file, enqueued only on translated pages where Doofinder is on.
+
+= 3.27.101 =
+* Dependency security update (Renovate).
+
+= 3.27.100 =
+* Doofinder search translation has a daily spending limit for the whole site (20,000 characters a day, filter `tranzly_search_query_daily_chars`) on top of the per-visitor limit; repeated searches are answered from the cache at no cost.
+
+= 3.27.99 =
+* Doofinder search queries are translated into the site's language.
+
+= 3.27.98 =
+* Doofinder search: on a translated page the query typed into Doofinder's layer is translated into the site's main language, so results are found in the one index Doofinder keeps.
+
 = 3.27.97 =
 * Embedded pages of your own site (iframe src) now open in the reader's language, like links already did.
 
@@ -247,17 +265,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.92 =
 * MCP: the REST map names the agent console and Site Editor routes and the right capability for each tool; Google reCAPTCHA stays untranslated in every language.
-
-= 3.27.91 =
-* MCP: the engine-settings ability now lists its request timeout setting.
-
-= 3.27.90 =
-* Dependency security update (Renovate).
-
-= 3.27.89 =
-* Dependency security update (Renovate).
-
-= 3.27.88 =
-* Security: build tooling now uses css-what 8.1.0 (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
