@@ -136,7 +136,7 @@ final class Store {
 		self::set_provider(
 			$provider,
 			array(
-				'key'  => Crypto::seal( $plain ),
+				'key'  => self::seal( $plain ),
 				'hint' => Crypto::hint( $plain ),
 			)
 		);
@@ -160,20 +160,40 @@ final class Store {
 	}
 
 	/**
-	 * Seal again, with the site's random key, every provider key an older core sealed with the
-	 * salt-derived key. Run from Core::maintain() (admin_init), never from a read.
+	 * Seal a key in the format every booted copy of the core can open.
+	 *
+	 * ⛔⛔ A NEWER COPY MUST NEVER SILENTLY BREAK AN OLDER ONE (demo.zinnchat.com, 2026-12-18:
+	 * Tranzly re-sealed the shared key as `v2:`, Zinn Chat 2.10.13 beside it could open only `v1:`,
+	 * its assistant went unavailable and visitors got "Nobody can answer"). While an older copy is
+	 * booted the shared key stays in its `v1:` format; the random key is used once it has gone.
+	 *
+	 * @param string $plain Plain key.
+	 * @return string
+	 */
+	private static function seal( string $plain ): string {
+
+		return Crypto::seal( $plain );
+	}
+
+
+	/**
+	 * Seal every provider key again in the format the booted copies need (`seal()`): an older
+	 * core's salt-sealed key moves to the random key, and while an older copy is booted a `v2:` key
+	 * (written by a newer copy that does not know this rule) moves back to `v1:` so it can read it.
+	 * Run from admin_init, last (Core::boot()), never from a read.
 	 *
 	 * @return void
 	 */
 	public static function reseal_legacy(): void {
+		$old = false;
 		foreach ( array_keys( (array) ( self::get()['providers'] ?? array() ) ) as $provider ) {
 			$sealed = self::provider( (string) $provider )['key'] ?? null;
-			if ( ! is_string( $sealed ) || ! Crypto::is_legacy( $sealed ) ) {
+			if ( ! is_string( $sealed ) || '' === $sealed || Crypto::is_legacy( $sealed ) === $old ) {
 				continue;
 			}
 			$plain = Crypto::open( $sealed );
 			if ( null !== $plain ) {
-				self::set_provider( (string) $provider, array( 'key' => Crypto::seal( $plain ) ) );
+				self::set_provider( (string) $provider, array( 'key' => self::seal( $plain ) ) );
 			}
 		}
 	}

@@ -224,4 +224,5 @@ final class Crypto {
 		return SODIUM_CRYPTO_SECRETBOX_KEYBYTES === strlen( $key ) ? $key : null;
 	}
 
+
 }
